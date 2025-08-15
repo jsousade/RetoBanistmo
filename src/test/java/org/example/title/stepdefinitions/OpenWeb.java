@@ -1,0 +1,21 @@
+package org.example.title.stepdefinitions;
+
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import net.serenitybdd.screenplay.actors.OnStage;
+import net.serenitybdd.screenplay.actors.OnlineCast;
+import net.thucydides.core.webdriver.SerenityWebdriverManager;
+
+public class OpenWeb {
+    @Before
+    public void setTheStage(){
+        OnStage.setTheStage(new OnlineCast());
+        OnStage.theActorCalled("User");
+    }
+
+    @After
+    public void tearDown(){
+        SerenityWebdriverManager.inThisTestThread().clearCurrentActiveDriver();
+        SerenityWebdriverManager.inThisTestThread().closeCurrentDriver();
+    }
+}
